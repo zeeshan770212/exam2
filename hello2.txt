@@ -1,0 +1,242 @@
+#Exp-1
+
+
+import nltk
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('averaged_perceptron_tagger_eng')
+
+
+
+
+from nltk import word_tokenize, sent_tokenize
+
+sent = "WEB AND SOCIAL MEDIA ANALYTICS LAB. Preprocessing text document using NLTK of Python."
+
+print(word_tokenize(sent))
+print(sent_tokenize(sent))
+
+
+
+
+from nltk.corpus import stopwords
+from nltk import word_tokenize
+
+text="This is a sample text document"
+
+text=word_tokenize(text)
+
+filtered_words=[word for word in text
+               if word.lower() not in stopwords.words("english")]
+
+print("Filtered Words:",filtered_words)
+
+
+
+from nltk.stem import PorterStemmer
+
+words=["run","running","ran"]
+
+stemmer=PorterStemmer()
+
+stemmed_words=[stemmer.stem(word) for word in words]
+
+print(stemmed_words)
+
+
+
+
+
+import nltk
+from nltk.stem import WordNetLemmatizer
+nltk.download("wordnet")
+
+lemmatizer=WordNetLemmatizer()
+
+print(lemmatizer.lemmatize("plays", 'v'))
+print(lemmatizer.lemmatize("played", 'v'))
+print(lemmatizer.lemmatize("play", 'v'))
+print(lemmatizer.lemmatize("playing", 'v'))
+
+
+
+
+
+
+
+import nltk
+from nltk.tokenize import word_tokenize
+
+# Download necessary resources
+nltk.download('averaged_perceptron_tagger')
+nltk.download('punkt')
+
+# Sample text
+text = "NLTK is a leading platform for building Python programs."
+
+# Tokenize and POS tagging
+words = word_tokenize(text)
+pos_tags = nltk.pos_tag(words)
+
+print("POS tags:", pos_tags)
+
+
+
+
+
+
+import nltk
+from nltk.tokenize import word_tokenize, sent_tokenize
+
+# Download necessary resources
+nltk.download('punkt')
+
+# Sample text
+text = "NLTK is a leading platform. It provides easy-to-use interfaces."
+
+# Tokenize sentences and words
+sentences = sent_tokenize(text)
+words = word_tokenize(text)
+
+print("Sentences:", sentences)
+print("Words:", words)
+
+
+
+
+
+
+
+
+#Exp-2
+
+
+
+
+import nltk
+nltk.download('vader_lexicon')
+
+# Import necessary libraries
+from nltk.sentiment import SentimentIntensityAnalyzer
+
+# Initialize the Sentiment Analyzer
+sia = SentimentIntensityAnalyzer()
+
+
+
+
+reviews = [
+    "This product is amazing! I love it.",
+    "The quality is bad, and I am very disappointed.",
+    "It works okay, but it's not the best.",
+    "I absolutely hate this product. It's terrible!",
+    "Pretty good product for the price."
+]
+
+
+
+
+# Analyze sentiment for each review
+for review in reviews:
+    sentiment_score = sia.polarity_scores(review)
+
+    print("Review:", review)
+    print("Sentiment Scores:", sentiment_score)
+    print("-" * 60)
+
+
+
+
+
+# Analyze a single review separately
+review = "The quality is bad, and I am very disappointed."
+
+sentiment_score = sia.polarity_scores(review)
+
+print("\nSingle Review Analysis")
+print(sentiment_score)
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Exp-4
+
+
+
+
+
+
+# Install once (if needed)
+# %pip install requests beautifulsoup4
+
+import requests
+from bs4 import BeautifulSoup
+
+
+
+
+
+
+def analyze_seo(url):
+    
+    #Download the webpage
+    response=requests.get(url)
+    
+    #parse to html
+    soup=BeautifulSoup(response.text,"html.parser")
+    
+    title=soup.title.string if soup.title else "No title found"
+    
+    meta_description=soup.find("meta",attrs={"name":"description"})
+    
+    meta_description=(meta_description["content"]
+                     if meta_description and meta_description.get("content")
+                     else "No description found")
+    
+    #Extracting h1 tags
+    h1_tags=[h1.get_text(strip=True) for h1 in soup.find_all("h1")]
+    
+    
+
+    # Display SEO Information
+    print("SEO Analysis")
+    print("-" * 40)
+
+    print("Title:")
+    print(title)
+
+    print("\nMeta Description:")
+    print(meta_description)
+
+    print("\nH1 Tags:")
+    if h1_tags:
+        for tag in h1_tags:
+            print("-", tag)
+    else:
+        print("No H1 tags found")
+        
+        
+        
+
+        
+    
+
+# Analyze a webpage
+analyze_seo("https://www.python.org")
+
+
+
